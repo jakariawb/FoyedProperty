@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Gmail OTP | FoyedProperty Prime Marketplace</title>
+  <meta name="description" content="Verify ownership of your Gmail address to activate your FoyedProperty account. 6-digit one-time passcode verification." />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1329'/><text x='16' y='21' font-family='sans-serif' font-size='14' font-weight='800' fill='%23d97706' text-anchor='middle'>FP</text></svg>">
+  <link rel="stylesheet" href="css/whatsapp-widget.css" />
+</head>
+<body style="background: #f8fafc;">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="scroll-progress-bar"></div>
+    <div class="header-inner">
+      <a href="index.html" class="logo" title="FoyedProperty International">
+        <div class="logo-mark">FP</div>
+        <div class="logo-brand-text">
+          <div class="logo-brand-name">Foyed<span>Property</span></div>
+          <span class="logo-tagline">Prime Marketplace</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="listings.html" class="nav-link">Marketplace</a>
+        <a href="consultancy.html" class="nav-link">Consultancy</a>
+        <a href="professionals.html" class="nav-link">Professionals</a>
+        <a href="knowledge-center.html" class="nav-link">Knowledge Center</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.82rem; font-weight: 700;">
+          Sign In
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main OTP Verification Card Container -->
+  <main class="auth-page-wrapper">
+    <div class="auth-page-card" style="max-width: 520px;">
+      <div class="auth-modal-header" style="text-align: center; padding: 32px 28px 24px;">
+        <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(217,119,6,0.12); color: #d97706; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+        <div class="auth-modal-title" style="font-size: 1.35rem;">Verify Your Gmail Address</div>
+        <p class="auth-modal-subtitle" style="margin-top: 8px;">
+          We sent a secure 6-digit verification code to<br />
+          <strong id="otp-display-email" style="color: #0b1329; font-size: 0.96rem; font-weight: 700;">your.email@gmail.com</strong>
+        </p>
+      </div>
+
+      <div class="auth-modal-body" style="padding: 24px 32px 36px;">
+        <div id="otp-alert-box" style="display: none; padding: 12px 16px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 20px;"></div>
+
+        <form id="standalone-otp-form" onsubmit="handleStandaloneOTPSubmit(event)">
+          <!-- 6 Individual Digit Inputs -->
+          <div class="otp-inputs-row" id="otp-inputs-container">
+            <input type="text" maxlength="1" class="otp-digit-input" data-idx="0" autofocus inputmode="numeric" pattern="[0-9]*" />
+            <input type="text" maxlength="1" class="otp-digit-input" data-idx="1" inputmode="numeric" pattern="[0-9]*" />
+            <input type="text" maxlength="1" class="otp-digit-input" data-idx="2" inputmode="numeric" pattern="[0-9]*" />
+            <input type="text" maxlength="1" class="otp-digit-input" data-idx="3" inputmode="numeric" pattern="[0-9]*" />
+            <input type="text" maxlength="1" class="otp-digit-input" data-idx="4" inputmode="numeric" pattern="[0-9]*" />
+            <input type="text" maxlength="1" class="otp-digit-input" data-idx="5" inputmode="numeric" pattern="[0-9]*" />
+          </div>
+
+          <!-- Timer and Resend Actions -->
+          <div class="otp-meta-row" style="margin-top: 20px;">
+            <div class="otp-timer-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Code expires in: <strong id="standalone-timer-text">05:00</strong></span>
+            </div>
+
+            <button type="button" id="btn-resend-standalone" class="btn-resend-otp" onclick="handleStandaloneResendOTP()" disabled>
+              Resend Code (<span id="standalone-cooldown-text">60s</span>)
+            </button>
+          </div>
+
+          <button type="submit" id="btn-submit-verify" class="auth-submit-btn" style="margin-top: 22px;">
+            <span>Verify & Activate Account</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 22px; font-size: 0.84rem; color: #64748b;">
+          <span>Wrong Gmail address?</span>
+          <a href="register.html" style="color: #d97706; font-weight: 700; text-decoration: underline;">Change Address</a>
+        </div>
+
+        <div class="auth-trust-seal" style="margin-top: 26px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>5-Minute Expiry • Maximum 5 Attempts • Single-Use Security</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    let currentEmail = "";
+    let expiryInterval = null;
+    let cooldownInterval = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Resolve target Gmail address from query param or localStorage
+      const params = new URLSearchParams(window.location.search);
+      currentEmail = params.get("email") || localStorage.getItem("fp_pending_email") || "";
+
+      const emailEl = document.getElementById("otp-display-email");
+      if (currentEmail) {
+        emailEl.textContent = currentEmail;
+      } else {
+        emailEl.textContent = "No email specified";
+        showAlert("No pending verification found. Please register or sign in first.", true);
+      }
+
+      // 2. Set up digit inputs
+      setupDigits();
+
+      // 3. Start countdown timers (5 mins expiry, 60s cooldown)
+      startTimers(300, 60);
+    });
+
+    function showAlert(msg, isError = false) {
+      const box = document.getElementById("otp-alert-box");
+      box.style.display = "block";
+      if (isError) {
+        box.style.background = "#fef2f2";
+        box.style.color = "#991b1b";
+        box.style.border = "1px solid #fecaca";
+        box.innerHTML = `<strong>Error:</strong> ${msg}`;
+      } else {
+        box.style.background = "#f0fdf4";
+        box.style.color = "#166534";
+        box.style.border = "1px solid #bbf7d0";
+        box.innerHTML = `<strong>Success:</strong> ${msg}`;
+      }
+    }
+
+    function setupDigits() {
+      const inputs = document.querySelectorAll(".otp-digit-input");
+      inputs.forEach((input, idx) => {
+        input.value = "";
+        input.classList.remove("filled");
+
+        input.oninput = () => {
+          const val = input.value.replace(/[^0-9]/g, "");
+          input.value = val ? val[0] : "";
+          if (input.value) {
+            input.classList.add("filled");
+            if (idx < inputs.length - 1) inputs[idx + 1].focus();
+          } else {
+            input.classList.remove("filled");
+          }
+        };
+
+        input.onkeydown = (e) => {
+          if (e.key === "Backspace" && !input.value && idx > 0) {
+            inputs[idx - 1].focus();
+          }
+        };
+
+        input.onpaste = (e) => {
+          e.preventDefault();
+          const paste = (e.clipboardData || window.clipboardData).getData("text").trim();
+          const digits = paste.replace(/[^0-9]/g, "").slice(0, 6);
+          digits.split("").forEach((d, i) => {
+            if (inputs[i]) {
+              inputs[i].value = d;
+              inputs[i].classList.add("filled");
+            }
+          });
+          if (digits.length < 6 && inputs[digits.length]) {
+            inputs[digits.length].focus();
+          } else if (inputs[5]) {
+            inputs[5].focus();
+          }
+        };
+      });
+
+      setTimeout(() => {
+        if (inputs[0]) inputs[0].focus();
+      }, 150);
+    }
+
+    function getEnteredOTP() {
+      const inputs = document.querySelectorAll(".otp-digit-input");
+      let code = "";
+      inputs.forEach(i => code += i.value);
+      return code;
+    }
+
+    function startTimers(expirySec = 300, cooldownSec = 60) {
+      clearInterval(expiryInterval);
+      clearInterval(cooldownInterval);
+
+      // Expiry Timer (5 mins)
+      let expLeft = expirySec;
+      const timerEl = document.getElementById("standalone-timer-text");
+      const updateTimer = () => {
+        const m = Math.floor(expLeft / 60);
+        const s = expLeft % 60;
+        timerEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      };
+      updateTimer();
+
+      expiryInterval = setInterval(() => {
+        expLeft--;
+        if (expLeft <= 0) {
+          clearInterval(expiryInterval);
+          timerEl.textContent = "EXPIRED";
+          showAlert("Verification code expired. Please click 'Resend Code' to generate a fresh OTP.", true);
+        } else {
+          updateTimer();
+        }
+      }, 1000);
+
+      // Cooldown Timer (60s)
+      let cdLeft = cooldownSec;
+      const resendBtn = document.getElementById("btn-resend-standalone");
+      const cdText = document.getElementById("standalone-cooldown-text");
+
+      if (resendBtn && cdText) {
+        resendBtn.disabled = true;
+        cdText.textContent = `${cdLeft}s`;
+
+        cooldownInterval = setInterval(() => {
+          cdLeft--;
+          if (cdLeft <= 0) {
+            clearInterval(cooldownInterval);
+            resendBtn.disabled = false;
+            resendBtn.textContent = "Resend Code";
+          } else {
+            cdText.textContent = `${cdLeft}s`;
+          }
+        }, 1000);
+      }
+    }
+
+    async function handleStandaloneOTPSubmit(e) {
+      e.preventDefault();
+      const otp = getEnteredOTP();
+      const btn = document.getElementById("btn-submit-verify");
+
+      if (otp.length !== 6) {
+        showAlert("Please enter all 6 digits of the verification code.", true);
+        return;
+      }
+      if (!currentEmail) {
+        showAlert("Gmail address is missing. Please start registration again.", true);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = "<span>Verifying Code...</span>";
+
+      try {
+        const res = await FoyedAuth.verifyEmailOTP({ email: currentEmail, otp });
+        showAlert("Your email has been successfully verified. Your account is now active.", false);
+
+        clearInterval(expiryInterval);
+        clearInterval(cooldownInterval);
+
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get("redirect") || "index.html";
+        setTimeout(() => {
+          window.location.href = redirect;
+        }, 1200);
+      } catch (err) {
+        const displayErr = (err.message === "Failed to fetch" || (err.message && err.message.includes("Failed to fetch")))
+          ? "Cannot connect to the backend server. Please verify that the Django server is running on http://127.0.0.1:8000."
+          : (err.message || "Invalid or expired OTP. Please try again.");
+        showAlert(displayErr, true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Verify & Activate Account</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      }
+    }
+
+    async function handleStandaloneResendOTP() {
+      const resendBtn = document.getElementById("btn-resend-standalone");
+      if (!currentEmail) {
+        showAlert("Gmail address is missing. Please register again.", true);
+        return;
+      }
+
+      resendBtn.disabled = true;
+      resendBtn.textContent = "Sending...";
+
+      try {
+        const res = await FoyedAuth.resendOTP({ email: currentEmail });
+        showAlert(res.message || "A new 6-digit verification code has been dispatched to your Gmail.", false);
+        setupDigits();
+        startTimers(res.expires_in_seconds || 300, res.cooldown_seconds || 60);
+      } catch (err) {
+        showAlert(err.message || "Could not resend OTP at this time.", true);
+        resendBtn.disabled = false;
+        resendBtn.textContent = "Resend Code";
+      }
+    }
+  </script>
+  <script src="js/whatsapp-widget.js"></script>
+</body>
+</html>

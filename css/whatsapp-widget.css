@@ -1,0 +1,389 @@
+/* =============================================================================
+   FoyedProperty Luxury Floating WhatsApp Concierge Widget
+   ============================================================================= */
+
+:root {
+  --wa-green: #25D366;
+  --wa-green-hover: #1ebd5a;
+  --wa-dark: #075E54;
+  --wa-deep: #128C7E;
+  --wa-light: #ECE5DD;
+}
+
+/* Floating Container */
+.foyed-wa-widget-container {
+  position: fixed;
+  bottom: 85px;
+  right: 26px;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: inherit;
+  pointer-events: none; /* children enable pointer events */
+}
+
+/* Main Circular Floating Button */
+.foyed-wa-floating-btn {
+  pointer-events: auto;
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px -4px rgba(37, 211, 102, 0.45), 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.foyed-wa-floating-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 30px -4px rgba(37, 211, 102, 0.58), 0 4px 10px rgba(0, 0, 0, 0.16);
+  background: linear-gradient(135deg, #2ae06f 0%, #149c8c 100%);
+}
+
+.foyed-wa-floating-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.foyed-wa-floating-btn svg {
+  width: 32px;
+  height: 32px;
+  fill: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+  transition: transform 0.24s ease;
+}
+
+.foyed-wa-floating-btn:hover svg {
+  transform: scale(1.06);
+}
+
+/* Subtle Glowing Pulse Rings */
+.foyed-wa-pulse {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 211, 102, 0.65);
+  animation: wa-pulse-ring 2.4s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+  pointer-events: none;
+}
+
+@keyframes wa-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+/* Online Status Badge */
+.foyed-wa-online-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 13px;
+  height: 13px;
+  background: #10b981;
+  border: 2.5px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Tooltip Badge */
+.foyed-wa-tooltip {
+  pointer-events: auto;
+  position: absolute;
+  right: 70px;
+  background: #0b1329;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(11, 19, 41, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.foyed-wa-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%);
+  border-width: 5px 0 5px 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent #0b1329;
+}
+
+.foyed-wa-floating-btn:hover .foyed-wa-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* Luxury Interactive WhatsApp Concierge Card */
+.foyed-wa-card {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 74px;
+  right: 0;
+  width: 340px;
+  max-width: calc(100vw - 36px);
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 24px 50px -10px rgba(11, 19, 41, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.96);
+  transform-origin: bottom right;
+  transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1045;
+}
+
+.foyed-wa-card.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* Card Header */
+.foyed-wa-card-header {
+  background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+  padding: 16px 18px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.foyed-wa-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.foyed-wa-card-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #075E54;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.foyed-wa-card-avatar svg {
+  width: 22px;
+  height: 22px;
+  fill: #25D366;
+}
+
+.foyed-wa-card-avatar .live-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+.foyed-wa-card-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+}
+
+.foyed-wa-card-subtitle {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.foyed-wa-card-close {
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #ffffff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease;
+}
+
+.foyed-wa-card-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Card Body / Chat Background */
+.foyed-wa-card-body {
+  background: #efeae2;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 0);
+  background-size: 16px 16px;
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+/* Bot Speech Bubble */
+.foyed-wa-bubble {
+  background: #ffffff;
+  border-radius: 12px 12px 12px 2px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(226, 232, 240, 0.75);
+  font-size: 0.84rem;
+  color: #0f172a;
+  line-height: 1.45;
+  position: relative;
+}
+
+.foyed-wa-bubble-time {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  text-align: right;
+  margin-top: 5px;
+}
+
+/* Quick Action Suggestion Pills */
+.foyed-wa-quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.foyed-wa-quick-pill {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.18s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.foyed-wa-quick-pill:hover {
+  background: #f8fafc;
+  border-color: #25D366;
+  color: #075E54;
+  transform: translateX(2px);
+}
+
+.foyed-wa-quick-pill svg {
+  width: 14px;
+  height: 14px;
+  stroke: #94a3b8;
+  transition: stroke 0.18s ease;
+}
+
+.foyed-wa-quick-pill:hover svg {
+  stroke: #25D366;
+}
+
+/* Card Footer / Primary Action */
+.foyed-wa-card-footer {
+  padding: 12px 16px 14px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.foyed-wa-start-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: linear-gradient(135deg, #25D366 0%, #1ebd5a 100%);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 11px 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+  border: none;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.foyed-wa-start-btn:hover {
+  background: linear-gradient(135deg, #1ebd5a 0%, #16a34a 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.45);
+  color: #ffffff;
+}
+
+.foyed-wa-start-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Mobile adjustments */
+@media (max-width: 540px) {
+  .foyed-wa-widget-container {
+    bottom: 75px;
+    right: 20px;
+  }
+  .foyed-wa-floating-btn {
+    width: 52px;
+    height: 52px;
+  }
+  .foyed-wa-floating-btn svg {
+    width: 28px;
+    height: 28px;
+  }
+  .foyed-wa-card {
+    right: -4px;
+    width: calc(100vw - 32px);
+    bottom: 66px;
+  }
+  .foyed-wa-tooltip {
+    display: none !important;
+  }
+}

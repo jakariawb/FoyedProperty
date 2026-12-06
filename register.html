@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Verified Account | FoyedProperty Prime Marketplace</title>
+  <meta name="description" content="Register your FoyedProperty account with verified Gmail authentication. Direct real estate transactions, verified deeds, and zero fake accounts." />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1329'/><text x='16' y='21' font-family='sans-serif' font-size='14' font-weight='800' fill='%23d97706' text-anchor='middle'>FP</text></svg>">
+  <link rel="stylesheet" href="css/whatsapp-widget.css" />
+</head>
+<body style="background: #f8fafc;">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="scroll-progress-bar"></div>
+    <div class="header-inner">
+      <a href="index.html" class="logo" title="FoyedProperty International">
+        <div class="logo-mark">FP</div>
+        <div class="logo-brand-text">
+          <div class="logo-brand-name">Foyed<span>Property</span></div>
+          <span class="logo-tagline">Prime Marketplace</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="listings.html" class="nav-link">Marketplace</a>
+        <a href="consultancy.html" class="nav-link">Consultancy</a>
+        <a href="professionals.html" class="nav-link">Professionals</a>
+        <a href="knowledge-center.html" class="nav-link">Knowledge Center</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.82rem; font-weight: 700;">
+          Sign In
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Registration Card Container -->
+  <main class="auth-page-wrapper">
+    <div class="auth-page-card" style="max-width: 580px;">
+      <div class="auth-modal-header" style="text-align: center; padding: 32px 28px 24px;">
+        <div class="auth-modal-brand-row" style="justify-content: center; margin-bottom: 8px;">
+          <div class="auth-modal-logo">FP</div>
+          <div class="auth-modal-title">Foyed<span>Property</span> Registration</div>
+        </div>
+        <p class="auth-modal-subtitle">
+          Join our verified global network. Every user must verify their Gmail address with a secure 6-digit OTP code before activation.
+        </p>
+      </div>
+
+      <div class="auth-modal-body" style="padding: 28px 32px 36px;">
+        <div id="auth-reg-alert" style="display: none; padding: 12px 16px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 18px;"></div>
+
+        <form id="standalone-register-form" onsubmit="handleStandaloneRegister(event)">
+          <!-- Full Name + Username -->
+          <div class="auth-form-row-2col">
+            <div class="auth-form-group">
+              <label for="reg-name-field" class="auth-form-label">Full Name <span class="req">*</span></label>
+              <input type="text" id="reg-name-field" class="auth-form-input inquiry-input" placeholder="Jonathan Drake" required autocomplete="name" />
+            </div>
+            <div class="auth-form-group">
+              <label for="reg-user-field" class="auth-form-label">Username <span class="req">*</span></label>
+              <input type="text" id="reg-user-field" class="auth-form-input inquiry-input" placeholder="jonathan_drake" required autocomplete="username" />
+            </div>
+          </div>
+
+          <!-- Gmail Address -->
+          <div class="auth-form-group">
+            <label for="reg-gmail-field" class="auth-form-label">Gmail Address <span class="req">* (Accepts @gmail.com only)</span></label>
+            <input type="email" id="reg-gmail-field" class="auth-form-input inquiry-input" placeholder="client.name@gmail.com" required autocomplete="email" pattern="^[a-zA-Z0-9._%+-]+@gmail\\.com$" title="Only personal Gmail addresses (@gmail.com) are accepted." />
+            <div style="font-size:0.73rem; color:#64748b; margin-top:4px;">
+              A 6-digit verification code will be sent to your Gmail inbox.
+            </div>
+          </div>
+
+          <!-- Password + Confirm Password -->
+          <div class="auth-form-row-2col">
+            <div class="auth-form-group">
+              <label for="reg-pass-field" class="auth-form-label">Password <span class="req">*</span></label>
+              <div class="auth-password-wrapper">
+                <input type="password" id="reg-pass-field" class="auth-form-input inquiry-input" placeholder="••••••••" required autocomplete="new-password" oninput="updateLivePasswordValidation()" />
+                <button type="button" class="auth-pwd-toggle-btn" onclick="FoyedAuth.togglePasswordVisibility('reg-pass-field', this)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-form-group">
+              <label for="reg-confirm-field" class="auth-form-label">Confirm Password <span class="req">*</span></label>
+              <div class="auth-password-wrapper">
+                <input type="password" id="reg-confirm-field" class="auth-form-input inquiry-input" placeholder="••••••••" required autocomplete="new-password" oninput="updateLivePasswordValidation()" />
+                <button type="button" class="auth-pwd-toggle-btn" onclick="FoyedAuth.togglePasswordVisibility('reg-confirm-field', this)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Password Strength Meter & Checklist -->
+          <div class="pwd-meter-wrap">
+            <div class="pwd-meter-bar">
+              <div id="standalone-pwd-meter-fill" class="pwd-meter-fill"></div>
+            </div>
+            <div class="pwd-rules-grid">
+              <div id="standalone-rule-len" class="pwd-rule">8+ Characters</div>
+              <div id="standalone-rule-upper" class="pwd-rule">Uppercase (A-Z)</div>
+              <div id="standalone-rule-lower" class="pwd-rule">Lowercase (a-z)</div>
+              <div id="standalone-rule-num" class="pwd-rule">Number (0-9)</div>
+              <div id="standalone-rule-special" class="pwd-rule">Special Character (!@#$)</div>
+              <div id="standalone-rule-match" class="pwd-rule">Passwords Match</div>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-standalone-reg" class="auth-submit-btn" style="margin-top: 12px;">
+            <span>Send 6-Digit OTP Code</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px; font-size: 0.86rem; color: #64748b;">
+          Already have an account? 
+          <a href="login.html" style="color: #d97706; font-weight: 700; text-decoration: underline;">Sign In Here</a>
+        </div>
+
+        <div class="auth-trust-seal" style="margin-top: 24px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>Zero Fake Accounts • Mandatory Gmail Ownership Verification</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    function updateLivePasswordValidation() {
+      const p = document.getElementById("reg-pass-field").value;
+      const c = document.getElementById("reg-confirm-field").value;
+
+      const rules = {
+        len: p.length >= 8,
+        upper: /[A-Z]/.test(p),
+        lower: /[a-z]/.test(p),
+        num: /[0-9]/.test(p),
+        special: /[!@#$%^&*(),.?":{}|<>\-_+=\[\]\\;`~]/.test(p),
+        match: p && c && p === c
+      };
+
+      const setR = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) v ? el.classList.add("valid") : el.classList.remove("valid");
+      };
+
+      setR("standalone-rule-len", rules.len);
+      setR("standalone-rule-upper", rules.upper);
+      setR("standalone-rule-lower", rules.lower);
+      setR("standalone-rule-num", rules.num);
+      setR("standalone-rule-special", rules.special);
+      setR("standalone-rule-match", rules.match);
+
+      const score = Object.values(rules).filter(Boolean).length;
+      const fill = document.getElementById("standalone-pwd-meter-fill");
+      if (fill) {
+        fill.style.width = `${(score / 6) * 100}%`;
+        fill.style.backgroundColor = score >= 6 ? "#10b981" : (score >= 4 ? "#f59e0b" : "#ef4444");
+      }
+    }
+
+    async function handleStandaloneRegister(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById("auth-reg-alert");
+      const btn = document.getElementById("btn-standalone-reg");
+
+      const fullName = document.getElementById("reg-name-field").value.trim();
+      const username = document.getElementById("reg-user-field").value.trim();
+      const email = document.getElementById("reg-gmail-field").value.trim().toLowerCase();
+      const password = document.getElementById("reg-pass-field").value;
+      const confirmPassword = document.getElementById("reg-confirm-field").value;
+
+      if (!email.endsWith("@gmail.com")) {
+        alertBox.style.display = "block";
+        alertBox.style.background = "#fef2f2";
+        alertBox.style.color = "#991b1b";
+        alertBox.style.border = "1px solid #fecaca";
+        alertBox.innerHTML = `<strong>Error:</strong> Only personal Gmail addresses (@gmail.com) are accepted.`;
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alertBox.style.display = "block";
+        alertBox.style.background = "#fef2f2";
+        alertBox.style.color = "#991b1b";
+        alertBox.style.border = "1px solid #fecaca";
+        alertBox.innerHTML = `<strong>Error:</strong> Password and Confirm Password do not match.`;
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>Sending 6-Digit OTP...</span>`;
+      alertBox.style.display = "none";
+
+      try {
+        const res = await FoyedAuth.registerUser({
+          full_name: fullName,
+          username,
+          email,
+          password,
+          confirm_password: confirmPassword,
+          role: "buyer"
+        });
+
+        alertBox.style.display = "block";
+        alertBox.style.background = "#f0fdf4";
+        alertBox.style.color = "#166534";
+        alertBox.style.border = "1px solid #bbf7d0";
+        alertBox.innerHTML = `<strong>Success:</strong> Verification code sent to ${email}. Redirecting to OTP entry...`;
+
+        setTimeout(() => {
+          window.location.href = `verify-otp.html?email=${encodeURIComponent(email)}`;
+        }, 800);
+      } catch (err) {
+        alertBox.style.display = "block";
+        alertBox.style.background = "#fef2f2";
+        alertBox.style.color = "#991b1b";
+        alertBox.style.border = "1px solid #fecaca";
+        const displayErr = (err.message === "Failed to fetch" || (err.message && err.message.includes("Failed to fetch")))
+          ? "Cannot connect to the backend server. Please verify that the Django server is running on http://127.0.0.1:8000."
+          : (err.message || 'Registration failed.');
+        alertBox.innerHTML = `<strong>Error:</strong> ${displayErr}`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Send 6-Digit OTP Code</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
+      }
+    }
+  </script>
+  <script src="js/whatsapp-widget.js"></script>
+</body>
+</html>

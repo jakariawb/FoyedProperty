@@ -1,0 +1,629 @@
+/* ==========================================================================
+   FoyedProperty Marketplace - Listings & Search Filter Styles
+   ========================================================================== */
+
+/* Search Hero Header */
+.listings-hero {
+  background: linear-gradient(135deg, var(--slate-950) 0%, var(--slate-900) 100%);
+  color: var(--white);
+  padding: 48px 0 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.listings-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(2, 132, 199, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.listings-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.category-tabs {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  padding: 4px;
+  border-radius: var(--radius-full);
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.category-tab {
+  padding: 8px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--slate-300);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+
+.category-tab:hover {
+  color: var(--white);
+}
+
+.category-tab.active {
+  background: var(--white);
+  color: var(--slate-950);
+  box-shadow: var(--shadow-sm);
+}
+
+.listings-hero-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.listings-hero-title span {
+  color: var(--primary-light);
+}
+
+.listings-hero-desc {
+  color: var(--slate-400);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* Quick Search Bar in Hero */
+.hero-search-bar {
+  margin-top: 28px;
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-xl);
+}
+
+.hero-search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  flex: 1;
+  border-right: 1px solid var(--slate-200);
+}
+
+.hero-search-field:last-of-type {
+  border-right: none;
+}
+
+.hero-search-field svg {
+  color: var(--slate-400);
+  flex-shrink: 0;
+}
+
+.hero-search-input-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.hero-search-label {
+  font-size: 0.725rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--slate-500);
+}
+
+.hero-search-input {
+  border: none;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--slate-900);
+  outline: none;
+  width: 100%;
+}
+
+.hero-search-input::placeholder {
+  color: var(--slate-400);
+  font-weight: 400;
+}
+
+/* Listings Layout Container */
+.listings-main-layout {
+  padding: 32px 0 64px;
+}
+
+.listings-grid-wrapper {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.listings-grid-wrapper.map-split-active {
+  grid-template-columns: 280px 1fr 1fr;
+}
+
+/* Filter Sidebar */
+.filter-sidebar {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  box-shadow: var(--shadow-xs);
+}
+
+.filter-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--slate-100);
+  margin-bottom: 20px;
+}
+
+.filter-sidebar-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-reset-btn {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--rose);
+  transition: opacity var(--transition-fast);
+}
+
+.filter-reset-btn:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.filter-group {
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--slate-800);
+  margin-bottom: 10px;
+}
+
+.filter-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--slate-300);
+  background: var(--slate-50);
+  font-size: 0.9rem;
+  color: var(--slate-800);
+  transition: all var(--transition-fast);
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* Range Inputs */
+.range-dual-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.range-inputs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.range-input-box {
+  flex: 1;
+  position: relative;
+}
+
+.range-input-prefix {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: var(--slate-400);
+  font-weight: 600;
+}
+
+.range-input-box input {
+  padding-left: 24px;
+}
+
+.range-separator {
+  color: var(--slate-400);
+  font-weight: 600;
+}
+
+.range-slider-wrapper {
+  margin-top: 8px;
+}
+
+.range-slider {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--slate-200);
+  outline: none;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: transform 0.1s ease;
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Button Group / Pill Selectors (Beds, Baths) */
+.pill-group {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.pill-btn {
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 0.825rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--slate-200);
+  background: var(--slate-50);
+  color: var(--slate-700);
+  transition: all var(--transition-fast);
+}
+
+.pill-btn:hover {
+  background: var(--slate-100);
+}
+
+.pill-btn.active {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+/* Checkbox Features */
+.filter-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 190px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--slate-700);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* Results Content Area */
+.listings-content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Toolbar & Active Filters */
+.results-toolbar {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.results-count-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.results-count-number {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.results-count-text {
+  font-size: 0.9rem;
+  color: var(--slate-500);
+}
+
+.results-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sort-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-label {
+  font-size: 0.85rem;
+  color: var(--slate-500);
+  font-weight: 500;
+}
+
+.sort-select {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--slate-300);
+  background: var(--white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--slate-800);
+  cursor: pointer;
+}
+
+.view-toggle-btns {
+  display: flex;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.view-btn {
+  width: 38px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--slate-50);
+  color: var(--slate-500);
+  transition: all var(--transition-fast);
+}
+
+.view-btn.active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.view-btn:hover:not(.active) {
+  background: var(--slate-100);
+  color: var(--slate-800);
+}
+
+/* Active Filter Chips */
+.active-filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: var(--slate-200);
+  border-radius: var(--radius-full);
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--slate-800);
+}
+
+.chip-remove {
+  cursor: pointer;
+  color: var(--slate-500);
+  display: flex;
+  align-items: center;
+}
+
+.chip-remove:hover {
+  color: var(--rose);
+}
+
+/* Property Cards Grid */
+.property-listings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.property-listings-grid.list-layout {
+  grid-template-columns: 1fr;
+}
+
+/* Map Split View Area */
+.listings-map-container {
+  display: none;
+  background: var(--slate-200);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--slate-300);
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+  height: calc(100vh - 120px);
+  overflow: hidden;
+}
+
+.listings-map-container.active {
+  display: block;
+}
+
+#map-view {
+  width: 100%;
+  height: 100%;
+}
+
+/* Map Custom Pins & Popup Card */
+.map-price-marker {
+  background: var(--slate-900);
+  color: var(--white);
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+  border: 2px solid var(--white);
+}
+
+.map-price-marker:hover, .map-price-marker.active {
+  background: var(--primary);
+  transform: scale(1.15);
+  z-index: 999;
+}
+
+/* Pagination */
+.pagination-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 36px;
+}
+
+.page-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--slate-200);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--slate-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.page-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Empty State */
+.no-results-state {
+  text-align: center;
+  padding: 64px 24px;
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  border: 1px dashed var(--slate-300);
+}
+
+.no-results-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: var(--slate-100);
+  color: var(--slate-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.no-results-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  margin-bottom: 8px;
+}
+
+.no-results-desc {
+  color: var(--slate-500);
+  font-size: 0.95rem;
+  max-width: 450px;
+  margin: 0 auto 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .listings-grid-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .filter-sidebar {
+    position: static;
+    max-height: none;
+  }
+  .hero-search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-search-field {
+    border-right: none;
+    border-bottom: 1px solid var(--slate-200);
+  }
+}

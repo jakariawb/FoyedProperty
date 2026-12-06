@@ -1,0 +1,658 @@
+/* ==========================================================================
+   FoyedProperty Marketplace - Property Detail Page Styles
+   ========================================================================== */
+
+/* Breadcrumb Navigation */
+.detail-breadcrumb-bar {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--slate-200);
+  background: var(--white);
+}
+
+.breadcrumb-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--slate-500);
+  flex-wrap: wrap;
+}
+
+.breadcrumb-item a:hover {
+  color: var(--primary);
+}
+
+.breadcrumb-separator {
+  color: var(--slate-300);
+}
+
+.breadcrumb-current {
+  color: var(--slate-800);
+  font-weight: 600;
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Detail Header */
+.detail-header-section {
+  padding: 24px 0 20px;
+  background: var(--white);
+}
+
+.detail-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.detail-title-col {
+  max-width: 800px;
+}
+
+.detail-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: var(--slate-900);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.detail-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--slate-500);
+  font-size: 0.95rem;
+}
+
+.detail-price-col {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.detail-price-tag {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.detail-price-subtext {
+  font-size: 0.85rem;
+  color: var(--slate-500);
+  font-weight: 500;
+}
+
+.detail-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Gallery Mosaic */
+.detail-gallery-container {
+  padding: 16px 0 32px;
+  position: relative;
+}
+
+.gallery-mosaic-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 240px 240px;
+  gap: 12px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  position: relative;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--slate-200);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-item-hero {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.gallery-overlay-btn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 5;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.gallery-overlay-btn:hover {
+  background: var(--slate-900);
+  transform: translateY(-2px);
+}
+
+/* Media Quick Tabs (Photos, Video Tour, 3D Virtual Tour, Floor Plans) */
+.media-quick-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--slate-200);
+  padding-bottom: 12px;
+}
+
+.media-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--slate-600);
+  background: var(--slate-100);
+  transition: all var(--transition-fast);
+}
+
+.media-tab-btn:hover {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.media-tab-btn.active {
+  background: var(--slate-900);
+  color: var(--white);
+}
+
+/* Main Detail Content Grid */
+.detail-content-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 40px;
+  align-items: start;
+  padding-bottom: 64px;
+}
+
+.detail-main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.detail-sidebar-column {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Section Card */
+.detail-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-xs);
+}
+
+.detail-card-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--slate-900);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.3px;
+}
+
+.detail-card-title svg {
+  color: var(--primary);
+}
+
+/* Quick Specifications Grid */
+.specs-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px;
+  background: var(--slate-50);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--slate-200);
+}
+
+.spec-quick-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.spec-quick-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.spec-quick-label {
+  font-size: 0.75rem;
+  color: var(--slate-500);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.spec-quick-val {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+/* Property Description Prose */
+.detail-description-text {
+  font-size: 1.025rem;
+  line-height: 1.8;
+  color: var(--slate-700);
+  white-space: pre-line;
+}
+
+/* Detailed Specs Table */
+.detailed-specs-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--slate-100);
+  font-size: 0.925rem;
+}
+
+.spec-row-label {
+  color: var(--slate-500);
+}
+
+.spec-row-val {
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+/* Amenities & Features List */
+.amenities-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.amenity-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--slate-50);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--slate-200);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--slate-800);
+}
+
+.amenity-pill svg {
+  color: var(--emerald);
+  flex-shrink: 0;
+}
+
+/* Video Walkthrough Player Modal / Box */
+.video-preview-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--slate-900);
+}
+
+.video-preview-box iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Floor Plans Viewer */
+.floor-plans-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--slate-200);
+  padding-bottom: 12px;
+}
+
+.floor-plan-tab-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--slate-100);
+  color: var(--slate-700);
+  transition: all var(--transition-fast);
+}
+
+.floor-plan-tab-btn.active {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.floor-plan-preview-image {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--slate-200);
+  max-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--slate-100);
+}
+
+.floor-plan-preview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Mortgage & Investment Calculator */
+.mortgage-calc-box {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.calc-inputs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calc-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calc-input-group label {
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: var(--slate-700);
+}
+
+.calc-input-group input, .calc-input-group select {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--slate-300);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.calc-result-card {
+  background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-950) 100%);
+  color: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calc-result-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--slate-400);
+}
+
+.calc-result-value {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--emerald-light);
+  line-height: 1;
+}
+
+.calc-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  border-top: 1px solid var(--slate-800);
+  padding-top: 16px;
+}
+
+.calc-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--slate-400);
+}
+
+.calc-breakdown-row span:last-child {
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Agent Contact Box (Sidebar) */
+.agent-contact-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+}
+
+.agent-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.agent-large-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 2px solid var(--primary-light);
+}
+
+.agent-header-info h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.agent-rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--gold);
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.tour-booking-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--slate-100);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+.tour-type-btn {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  font-size: 0.825rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  color: var(--slate-600);
+  transition: all var(--transition-fast);
+}
+
+.tour-type-btn.active {
+  background: var(--white);
+  color: var(--slate-900);
+  box-shadow: var(--shadow-xs);
+}
+
+.inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inquiry-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--slate-300);
+  font-size: 0.9rem;
+}
+
+.inquiry-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.inquiry-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.agent-direct-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 3000;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox-modal.active {
+  display: flex;
+}
+
+.lightbox-image {
+  max-width: 90vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: var(--white);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.lightbox-controls {
+  position: absolute;
+  bottom: 24px;
+  display: flex;
+  gap: 20px;
+}
+
+.lightbox-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .detail-content-layout {
+    grid-template-columns: 1fr;
+  }
+  .gallery-mosaic-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 240px 180px;
+  }
+  .gallery-item-hero {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+  .specs-quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mortgage-calc-box {
+    grid-template-columns: 1fr;
+  }
+}

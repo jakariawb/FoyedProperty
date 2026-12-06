@@ -1,0 +1,710 @@
+/**
+ * FoyedProperty Luxury Enterprise Admin Stylesheet
+ * High-end dark aesthetic with Champagne Gold, Deep Midnight Slate, and Glassmorphism.
+ * Fully optimized for zero layout jitter on reload, fluid responsiveness, and instant click actions.
+ */
+
+:root {
+  --fp-bg-main: #070b14;
+  --fp-bg-card: rgba(15, 23, 42, 0.88);
+  --fp-bg-card-hover: rgba(30, 41, 59, 0.95);
+  --fp-border-gold: rgba(212, 175, 55, 0.28);
+  --fp-border-subtle: rgba(255, 255, 255, 0.08);
+  --fp-gold: #d4af37;
+  --fp-gold-light: #fef08a;
+  --fp-gold-dark: #92400e;
+  --fp-emerald: #10b981;
+  --fp-emerald-light: rgba(16, 185, 129, 0.15);
+  --fp-blue: #38bdf8;
+  --fp-purple: #c084fc;
+  --fp-amber: #f59e0b;
+  --fp-rose: #f43f5e;
+  --fp-text-primary: #f8fafc;
+  --fp-text-muted: #94a3b8;
+}
+
+/* ----------------------------------------------------
+   GLOBAL REFINEMENTS & RELOAD FLICKER PREVENTION
+   ---------------------------------------------------- */
+body,
+body.theme-darkly,
+body.fp-luxury-dashboard,
+.app-wrapper,
+.app-main,
+.app-content,
+.app-content-header,
+.content-wrapper,
+.bg-body-tertiary {
+  background-color: var(--fp-bg-main) !important;
+  color: var(--fp-text-primary) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* Ensure navbar is stable and doesn't wrap/jump on load */
+#jazzy-navbar {
+  border-bottom: 1px solid var(--fp-border-gold) !important;
+  background: rgba(11, 17, 32, 0.96) !important;
+  backdrop-filter: blur(16px);
+  min-height: 56px;
+  flex-wrap: nowrap !important;
+}
+
+#jazzy-navbar .navbar-nav {
+  flex-wrap: nowrap !important;
+  align-items: center;
+}
+
+.main-sidebar {
+  border-right: 1px solid var(--fp-border-gold) !important;
+  background: #090e1a !important;
+}
+
+.brand-link {
+  border-bottom: 1px solid var(--fp-border-gold) !important;
+  background: #060a13 !important;
+}
+
+.brand-text {
+  font-weight: 800 !important;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #fff 30%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subdue redundant breadcrumb container on dashboard */
+.fp-luxury-dashboard .app-content-header {
+  padding-top: 12px;
+  padding-bottom: 6px;
+}
+
+.fp-luxury-dashboard .app-content-header h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0;
+}
+
+/* ----------------------------------------------------
+   EXECUTIVE COMMAND HEADER
+   ---------------------------------------------------- */
+.fp-exec-header {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.8) 50%, rgba(20, 28, 48, 0.95) 100%);
+  border: 1px solid var(--fp-border-gold);
+  border-radius: 16px;
+  padding: 22px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(212, 175, 55, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.fp-exec-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+
+.fp-exec-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--fp-gold);
+  border: 1px solid var(--fp-border-gold);
+}
+
+.fp-exec-sub {
+  color: var(--fp-text-muted);
+  font-size: 0.875rem;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.fp-pulse-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fp-emerald);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.fp-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--fp-emerald);
+  border-radius: 50%;
+  box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
+  animation: fpPulse 2s infinite;
+}
+
+@keyframes fpPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+#fp-live-clock {
+  display: inline-block;
+  min-width: 185px;
+  font-variant-numeric: tabular-nums;
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color: var(--fp-gold-light);
+}
+
+/* ----------------------------------------------------
+   QUICK COMMAND ACTION CENTER
+   ---------------------------------------------------- */
+.fp-command-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.fp-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.fp-cmd-gold {
+  background: linear-gradient(135deg, #d4af37 0%, #b48a28 100%);
+  color: #0b1120 !important;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+}
+.fp-cmd-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+  color: #000 !important;
+}
+
+.fp-cmd-pulse-amber {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+.fp-cmd-pulse-amber:hover {
+  background: rgba(245, 158, 11, 0.25);
+  transform: translateY(-2px);
+}
+
+.fp-cmd-outline {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0 !important;
+  border: 1px solid var(--fp-border-subtle);
+}
+.fp-cmd-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------------------------
+   KPI STAT METRIC CARDS (6 GRID WITH INSTANT CLICK)
+   ---------------------------------------------------- */
+.fp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 1200px) {
+  .fp-kpi-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.fp-kpi-card {
+  background: var(--fp-bg-card);
+  border: 1px solid var(--fp-border-subtle);
+  border-radius: 14px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  display: block;
+  text-decoration: none !important;
+  color: inherit !important;
+  cursor: pointer;
+}
+
+.fp-kpi-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--fp-border-gold);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 12px rgba(212, 175, 55, 0.18);
+}
+
+.fp-kpi-card:hover .fp-kpi-val {
+  color: var(--fp-gold-light) !important;
+}
+
+.fp-kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--kpi-accent, var(--fp-gold));
+}
+
+.fp-kpi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.fp-kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--fp-text-muted);
+}
+
+.fp-kpi-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--kpi-accent, var(--fp-gold));
+}
+
+.fp-kpi-val {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 6px;
+  transition: color 0.2s ease;
+}
+
+.fp-kpi-sub {
+  font-size: 0.78rem;
+  color: var(--fp-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ----------------------------------------------------
+   ANALYTICS & INVENTORY PANELS
+   ---------------------------------------------------- */
+.fp-panel {
+  background: var(--fp-bg-card);
+  border: 1px solid var(--fp-border-subtle);
+  border-radius: 14px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.fp-panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--fp-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fp-panel-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.fp-panel-body {
+  padding: 20px;
+}
+
+/* Tab Navigation Buttons */
+.fp-tab-nav {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--fp-border-subtle);
+  background: rgba(255, 255, 255, 0.01);
+  padding: 0 16px;
+}
+
+.fp-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--fp-text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fp-tab-btn.active {
+  color: var(--fp-gold) !important;
+  border-bottom: 2px solid var(--fp-gold) !important;
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.fp-tab-btn:hover {
+  color: #fff;
+}
+
+/* Category Progress Bars & Links */
+.fp-category-row-link {
+  display: block;
+  text-decoration: none !important;
+  color: inherit !important;
+  padding: 8px 12px;
+  margin-left: -12px;
+  margin-right: -12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+}
+
+.fp-category-row-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
+}
+
+.fp-category-row-link:hover .fp-cat-title {
+  color: var(--fp-gold) !important;
+}
+
+.fp-category-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.fp-prog-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fp-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.8s ease;
+}
+
+/* ----------------------------------------------------
+   CLICKABLE TABLES & ROW INTERACTIONS
+   ---------------------------------------------------- */
+tr.fp-clickable-row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+tr.fp-clickable-row:hover {
+  background-color: rgba(212, 175, 55, 0.08) !important;
+}
+
+.table.table-hover tbody tr:hover {
+  background-color: rgba(212, 175, 55, 0.08) !important;
+}
+
+.fp-thumb-link {
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 6px;
+  overflow: hidden;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.fp-thumb {
+  width: 52px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fp-thumb:hover {
+  transform: scale(1.35);
+  z-index: 10;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+.fp-prop-title {
+  color: #fff !important;
+  text-decoration: none !important;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.fp-prop-title:hover {
+  color: var(--fp-gold) !important;
+  text-decoration: underline !important;
+}
+
+/* ----------------------------------------------------
+   STATUS BADGES & CLICKABLE FILTER CHIPS
+   ---------------------------------------------------- */
+a.fp-click-chip {
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+a.fp-click-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  filter: brightness(1.2);
+}
+
+.badge-pending {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border: 1px solid #fde68a !important;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.badge-active {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border: 1px solid #bbf7d0 !important;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.badge-rejected {
+  background: #ffe4e6 !important;
+  color: #9f1239 !important;
+  border: 1px solid #fecdd3 !important;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.badge-trophy-gold {
+  background: linear-gradient(135deg, #d4af37, #fef08a) !important;
+  color: #000 !important;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+}
+
+.badge-verified-green {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #10b981 !important;
+  border: 1px solid rgba(16, 185, 129, 0.4) !important;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.badge-cat-buy {
+  background: #0284c7 !important;
+  color: #fff !important;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.badge-cat-rent {
+  background: #16a34a !important;
+  color: #fff !important;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.badge-cat-lease {
+  background: #9333ea !important;
+  color: #fff !important;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* ----------------------------------------------------
+   CHANGE FORM & INLINE PREVIEWS
+   ---------------------------------------------------- */
+.nav-tabs.nav-tabs-horizontal {
+  border-bottom: 2px solid var(--fp-border-gold) !important;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: rgba(212, 175, 55, 0.15) !important;
+  border-color: var(--fp-gold) var(--fp-gold) transparent !important;
+  color: var(--fp-gold) !important;
+  font-weight: 700;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fp-gold);
+}
+
+/* ----------------------------------------------------
+   LUXURY QUICK INSPECT MODAL (ZERO RELOAD PREVIEW)
+   ---------------------------------------------------- */
+.fp-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fp-modal-card {
+  background: #0b1120;
+  border: 1px solid var(--fp-border-gold);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.25);
+  overflow: hidden;
+  animation: fpModalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fpModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.fp-modal-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--fp-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.fp-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--fp-text-muted);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+  transition: color 0.2s ease;
+}
+
+.fp-modal-close:hover {
+  color: #fff;
+}
+
+.fp-modal-body {
+  padding: 22px;
+}
+
+.fp-modal-footer {
+  padding: 14px 22px;
+  border-top: 1px solid var(--fp-border-subtle);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+
+/* Quick Actions in Admin Table Lists (Edit & Delete Buttons) */
+.field-admin_actions,
+td.field-admin_actions {
+  white-space: nowrap !important;
+  text-align: right !important;
+}
+
+td.field-admin_actions .button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  line-height: 1.3 !important;
+}
+
+td.field-admin_actions .button:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.15) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}

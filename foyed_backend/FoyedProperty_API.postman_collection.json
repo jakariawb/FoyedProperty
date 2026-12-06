@@ -1,0 +1,308 @@
+{
+  "info": {
+    "name": "FoyedProperty International REST API",
+    "description": "Complete Postman Collection for FoyedProperty Real Estate Platform.\nIncludes Authentication (RBAC), Property Engine (Search & Filtering), Categories, Gallery Images, Showings, and Consultations.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication (RBAC)",
+      "item": [
+        {
+          "name": "Register User (Buyer / Agent / Specialist)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"broker_rafiq\",\n  \"email\": \"rafiq@foyedbroker.com\",\n  \"password\": \"SecurePass123!\",\n  \"first_name\": \"Rafiqul\",\n  \"last_name\": \"Islam\",\n  \"role\": \"agent\",\n  \"phone\": \"+8801711000111\",\n  \"company_name\": \"Apex Luxury Brokerage\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register", ""]
+            }
+          }
+        },
+        {
+          "name": "Login User / Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Current Session User (Me)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/auth/me/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me", ""]
+            }
+          }
+        },
+        {
+          "name": "Logout User",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "logout", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Categories (Apartment, House, Land, etc.)",
+      "item": [
+        {
+          "name": "List All Categories (Public)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/categories/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Category (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplex Suite\",\n  \"icon\": \"ti ti-building\",\n  \"description\": \"Two-story luxury duplex residences.\",\n  \"order\": 7\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Property Engine (CRUD & Filtering)",
+      "item": [
+        {
+          "name": "List All Properties (Paginated & Public)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/properties/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", ""]
+            }
+          }
+        },
+        {
+          "name": "Search by Keyword (Location, Title, Desc)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/properties/?search=Dubai",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", ""],
+              "query": [
+                { "key": "search", "value": "Dubai" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by Category (Penthouse / Villa / Apartment)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/properties/?category=penthouse",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", ""],
+              "query": [
+                { "key": "category", "value": "penthouse" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by Price Range (Min & Max)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/properties/?min_price=1000000&max_price=5000000",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", ""],
+              "query": [
+                { "key": "min_price", "value": "1000000" },
+                { "key": "max_price", "value": "5000000" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by City / Location",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/properties/?city=Dhaka",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", ""],
+              "query": [
+                { "key": "city", "value": "Dhaka" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by Verified Badges (Trophy / Verified)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/properties/?verified=true&badge=trophy",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", ""],
+              "query": [
+                { "key": "verified", "value": "true" },
+                { "key": "badge", "value": "trophy" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Property Detail with Gallery Images",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/properties/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Property (Admin / Staff Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Gulshan Signature Presidential Penthouse\",\n  \"category\": \"buy\",\n  \"property_type\": \"penthouse\",\n  \"price\": 3200000,\n  \"currency\": \"USD\",\n  \"address\": \"Road 79, Gulshan 2 Diplomatic Zone\",\n  \"city\": \"Dhaka\",\n  \"country\": \"Bangladesh\",\n  \"bedrooms\": 5,\n  \"bathrooms\": 6,\n  \"area_sqft\": 5800,\n  \"parking_spaces\": 3,\n  \"year_built\": 2024,\n  \"furnishing\": \"Fully Furnished\",\n  \"hoa_monthly\": 850,\n  \"property_tax_annual\": 4500,\n  \"badge_type\": \"trophy\",\n  \"is_featured\": true,\n  \"is_verified\": true,\n  \"status\": \"active\",\n  \"description\": \"Triple-height sky residence with private infinity pool.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/properties/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Property (Admin / Staff Only)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 3350000,\n  \"badge_type\": \"verified\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/properties/1/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Delete Property (Admin / Staff Only)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/properties/999/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "properties", "999", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Customer Inquiries & Showings",
+      "item": [
+        {
+          "name": "Submit Showing / Purchase Inquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"property_id\": 1,\n  \"property_title\": \"The Sky Penthouse at Marina Heights\",\n  \"property_price\": 3850000,\n  \"property_location\": \"Dubai, UAE\",\n  \"customer_name\": \"Zayed Al-Nahyan\",\n  \"customer_email\": \"zayed@investor.ae\",\n  \"customer_phone\": \"+971 50 123 4567\",\n  \"tour_type\": \"In-Person Tour\",\n  \"preferred_date\": \"2026-11-28\",\n  \"preferred_time\": \"11:00 AM\",\n  \"message\": \"Interested in acquiring this penthouse. Requesting private viewing.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/inquiries/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inquiries", ""]
+            }
+          }
+        },
+        {
+          "name": "List Inquiries (Admin Portal)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/inquiries/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inquiries", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Dashboard Overview Metrics",
+      "item": [
+        {
+          "name": "Get Real-Time Platform Stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/dashboard/stats/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "dashboard", "stats", ""]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ]
+}
